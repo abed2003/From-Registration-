@@ -1,6 +1,6 @@
 $("document").ready(function () {
   $(".container").append(
-    `<h1>Tegistration</h1>
+    `<h1>Registration</h1>
     <div class="row">
         <h3 class="titleSction">Personal Infromation </h3>
         <form>
