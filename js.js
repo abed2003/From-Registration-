@@ -14,7 +14,7 @@ $("document").ready(function () {
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label for="usr">Date of Birht:</label>
-                        <input type="text" class="form-control" required id="txtDateOfBirth"
+                        <input type="date" class="form-control" required id="txtDateOfBirth"
                             placeholder="Date of Birht">
                     </div>
                 </div>
@@ -36,7 +36,11 @@ $("document").ready(function () {
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label for="usr">Gender :</label>
-                        <input type="text" class="form-control" required id="txtGender" placeholder="Gender">
+                        <br>
+                        <select name="" id="" class="form-control">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-lg-4">
@@ -51,7 +55,10 @@ $("document").ready(function () {
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label for="usr">ID Type:</label>
-                        <input type="text" class="form-control" required id="txtIDTyoe" placeholder="ID Type">
+                        <select class="form-control">
+                            <option value="">ID</option>
+                            <option value="">Passport</option>
+                        </select>
                     </div>
                 </div>
                 <div class="col-lg-4">
@@ -72,7 +79,7 @@ $("document").ready(function () {
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label for="usr">Issue Date :</label>
-                        <input type="text" class="form-control" required id="txtIssueDate" placeholder="Issue Date">
+                        <input type="date" class="form-control" required id="txtIssueDate" placeholder="Issue Date">
                     </div>
                 </div>
                 <div class="col-lg-4">
@@ -84,7 +91,7 @@ $("document").ready(function () {
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label for="usr">Expiry Date :</label>
-                        <input type="text" class="form-control" required id="txtExpiryDate" placeholder="Expiry Date">
+                        <input type="date" class="form-control" required id="txtExpiryDate" placeholder="Expiry Date">
                     </div>
                 </div>
                 <div class="row">
@@ -97,7 +104,7 @@ $("document").ready(function () {
     </div>`
     );
 
-    $("#titleSction").css({
+    $(".titleSction").css({
         color: "gray",
     });
     $("#btnSubmint").css({
@@ -106,7 +113,7 @@ $("document").ready(function () {
     "font-weight": "600",
     });
     $("#txtName").blur(function () {
-    $("#errorMsgName").hide();
+    $("#errorMsgName").remove();
     let getInt = parseInt($(this).val());
     if ($(this).val() === "" || !isNaN(getInt)) {
       // alert(`enter only worlds `);
@@ -120,15 +127,25 @@ $("document").ready(function () {
     $("#txtMoblileNumber").blur(function(){
         $("#errorMsgPhoneNumber").hide();
         let MobileNumberVal = $(this).val();
-        if ($(this).val() === "" || isNaN(MobileNumberVal))
+        if ($(this).val() === "" || isNaN(MobileNumberVal) || $("#txtMoblileNumber").val().length !== 10)
         {
-        $(this).val("");
-        $(this).after(`<label id="errorMsgPhoneNumber" style="color :red">Enter couurect data </label>`);
+        $(this).val(""); 
+        $(this).after(`<label id="errorMsgPhoneNumber" style="color :red">Enter 10 number and enter currect data </label>`);
         }
         else { 
             $("#errorMsgPhoneNumber").hide();
         }
     });
+    $("#txtIDNumber").blur(function(){
+        $("#errorMsgIDNumber").remove();
+        if ($(this).val() === "" || $(this).val().length !== 9 || isNaN($(this.val()))){
+            $(this).val(""); 
+            $(this).after(`<label id="errorMsgIDNumber" >Enter 9 number and enter currect data </label>`);
+            $("#errorMsgIDNumber").css({
+                "color" : "red"
+            })
+        } 
+    })
 });
 $(".errorMsg").css({
     "color":"red"
